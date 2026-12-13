@@ -69,12 +69,12 @@ public class AI {
 	public int[] path_sol_l;
 	public int[] path_tower_c = new int[100];
 	public int[] path_tower_a = new int[100];
-	// WTF WRONG
+
 
 	public boolean[][] deadCell = new boolean[200][200];
 
 	private boolean[][] notNearBuild = new boolean[200][200];
-	// WTF WRONG
+
 
 	public int[] four_dir_x = new int[] { 0, 1, 0, -1 };
 	public int[] four_dir_y = new int[] { 1, 0, -1, 0 };
@@ -121,7 +121,7 @@ public class AI {
 			hasShortPath = true;
 		else
 			hasShortPath = false;
-		System.out.println("first shit: " + min_length_path);
+		System.out.println("Minimum path length: " + min_length_path);
 	}
 
 	void complexTurn(World game) {
@@ -136,7 +136,7 @@ public class AI {
 		// if (true)
 		// return;
 		update(game);
-		shitHappend();
+		removeDestroyedTowers();
 		attack();
 		defence();
 		destroyTowers();
@@ -202,7 +202,7 @@ public class AI {
 
 	public int yix = 0;
 
-	private void shitHappend() {
+	private void removeDestroyedTowers() {
 		// Check ? ?
 		for (Tower tw : world.getDestroyedTowersInThisTurn()) {
 			if (tw.getOwner() == Owner.ME) {
@@ -210,13 +210,13 @@ public class AI {
 				if (towers_path.containsKey(p)) {
 					yix++;
 					if (tw.getClass() == ArcherTower.class) {
-						System.out.println("SHITTTTTTTTTTTTTTTTTTTTT :" + toweri_a[towers_path.get(p)].remove(p));
+						System.out.println("Removed archer tower: " + toweri_a[towers_path.get(p)].remove(p));
 						// toweri_a[towers_path.get(p)].remove(p);
 						--path_tower_a[towers_path.get(p)];
 						path_power_a[towers_path.get(p)] -= ArcherTower.INITIAL_DAMAGE
 								* Math.pow(ArcherTower.DAMAGE_COEFF, tw.getLevel() - 1);
 					} else {
-						System.out.println("SHITTTTTTTTTTTTTTTTTTTTT :" + toweri_c[towers_path.get(p)].remove(p));
+						System.out.println("Removed cannon tower: " + toweri_c[towers_path.get(p)].remove(p));
 						--path_tower_c[towers_path.get(p)];
 						path_power_c[towers_path.get(p)] -= CannonTower.INITIAL_DAMAGE
 								* Math.pow(CannonTower.DAMAGE_COEFF, tw.getLevel() - 1);
@@ -304,7 +304,7 @@ public class AI {
 				}
 			}
 		} else {
-			// spend all at_money on unit we build some sort of shit unit all time but not
+			// spend all at_money on unit we build a unit all time but not
 			// to much
 			while (cr-- >= 0) {
 				if ((double) LightUnit.ADDED_INCOME / lu_cost > (double) HeavyUnit.ADDED_INCOME / hu_cost) {
